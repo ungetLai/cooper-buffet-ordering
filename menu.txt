@@ -1,0 +1,113 @@
+Grilled & Smoked (101 - 103)
+點餐號碼	英文名稱	中文名稱
+101	Australian Striploin Steak	澳洲牛紐約客牛排（沙朗）
+102	S-pure Pink Pork Tonkatsu	粉紅豬腰內炸豬排
+103	Wagyu Hamburg with Onsen Egg and Japanese Curry Sauce	和牛漢堡排配溫泉蛋與日式咖哩醬
+
+Teppanyaki & Baked (201–211)
+點餐號碼	英文名稱	中文名稱
+201	Seared Seabass with Tom Yum Sauce	鱸魚佐冬蔭醬
+202	Sea Bass Beurre Blanc	鱸魚佐奶油白醬
+203	Maguro Steak	鮪魚排
+204	Pan-seared Norwegian Fjord Trout Fish Veloute, Yuzu Foam	香煎挪威峽灣鱒魚 配魚肉濃湯與柚子泡沫
+205	Chicken Thigh Black Pepper with Chestnut and Lemon Foam	黑胡椒雞腿 搭配栗子與檸檬泡沫
+206	Smoked Duck Breast with Orange Sauce	橙汁燻鴨胸
+207	Hokkaido Scallop A La Plancha Cauliflower, Raisin Purée	香煎北海道干貝 搭配花椰菜與葡萄乾泥
+208	Crispy Tofu Foie Gras with White Truffle Emulsion Shimeji Mushroom Crispy Leak	松露豆腐鵝肝 搭配鴻喜菇與酥脆韭蔥
+209	Carving Trio Pork	烤三拼豬肉
+210	Wet-aged Seabass with Argentinian Prawn and Porcini Cream	濕式熟成鱸魚 搭配阿根廷蝦與牛肝菌奶油
+211	Wagyu Beef Rouladen, Japanese Curry and Pecorino Cheese Foam	和牛肉捲 搭配日式咖哩與羊奶起司泡沫
+
+Pad Thai & Kapao (301–306)
+點餐號碼	英文名稱	中文名稱
+301	Pad Thai with Soft-shell Crab	軟殼蟹炒河粉
+302	Stir-fried Wagyu with Spicy Holy Basil and Onsen Egg	辣味九層塔炒和牛 搭配溫泉蛋
+303	Stir-fried Beef Tongue with Spicy Holy Basil and Onsen Egg	辣味九層塔炒牛舌 搭配溫泉蛋
+304	Stir-fried Pork with Spicy Holy Basil and Onsen Egg	辣味九層塔炒豬肉 搭配溫泉蛋
+305	Stir-fried rice with Beef Fat	牛油炒飯
+306	Tom Yum	冬蔭湯
+
+Pasta (401–413)
+點餐號碼	英文名稱	中文名稱
+401	Spaghetti Australian Wagyu White Wine	澳洲和牛白酒義大利麵
+402	Spaghetti Smoked Bacon White Wine	煙燻培根白酒義大利麵
+403	Black Fettuccine Seafood	黑色寬麵海鮮
+404	Spaghetti Nero Seafood	黑色義大利麵海鮮
+405	Ravioli Spinach Cheese with Bacon and Cherry Tomato Sauce	菠菜起司培根義大利餃 搭配櫻桃番茄醬
+406	Spaghetti Carbonara	卡邦尼義大利麵
+407	Angel Hair Truffle	松露天使細麵
+408	Fettuccine Hokkaido Scallop Truffle	北海道干貝松露寬麵
+409	Bucket Shrimp	桶蝦義大利麵
+410	Sakura Ebi Capellini	櫻花蝦細義大利麵
+411	Seafood "Singapore Laksa" Linguine	海鮮星洲叻沙細扁麵
+412	Spanish Iberico Ham and Porcini Spaghetti with Onion Marmalade	伊比利火腿牛肝菌義大利麵 搭配洋蔥果醬
+413	Fresh Squid with Risoni and Tomato Butter Sauce	新鮮魷魚米型義大利麵 搭配番茄奶油醬
+
+Salad (501–517)
+點餐號碼	英文名稱	中文名稱
+501	Soft-shell Crab Salad with Wasabi Mayo	芥末美乃滋軟殼蟹沙拉
+502	Smoked Duck Breast Baked Carrot, Mustard Yuzu Dressing	燻鴨胸胡蘿蔔沙拉 搭配芥末柚子醬
+503	Caesar Salad	凱薩沙拉
+504	Maguro Salad with Japanese Pumpkin Sauce	鮪魚沙拉 搭配南瓜醬
+505	Nicoise Salad with Tuna Tataki	尼斯沙拉 搭配鮪魚塔塔
+506	Ham Cheese Croffle Truffle Mayo Sauce	火腿起司可頌鬆餅 搭配松露美乃滋
+507	Hokkaido Scallop Hijiki Seaweed Sesame Passion Fruit	北海道干貝羊栖菜沙拉 搭配百香芝麻醬
+508	Wet-aged Seabass Tartare, Spicy Coconut with Avocado	濕式熟成鱸魚塔塔 搭配椰子辣醬與酪梨
+509	Cured Wet-aged Seabass, Grapes with Tomato Essence	醃製濕式熟成鱸魚 搭配葡萄與番茄精華
+510	Cured Hamachi Sushi Roll	醃製鰤魚壽司卷
+511	Argentinian Prawn, Bonito Cream and Sweet Corn	阿根廷蝦 搭配柴魚奶油與甜玉米
+512	Argentinian Prawn Tartare, Green Pea and Wasabi Foam	阿根廷蝦塔塔 搭配青豆與芥末泡沫
+513	Pecorino Custard, Asparagus Salad and Arugula Foam	羊奶起司布丁 搭配蘆筍沙拉與芝麻葉泡沫
+514	Seasonal Fruit	時令水果
+515	Norwegian Salmon Spicy Thai Salad	挪威鮭魚泰式辣沙拉
+516	Australian Striploin Beef Spicy Thai Salad	澳洲沙朗牛泰式辣沙拉
+517	S-pure Pork Jowl Spicy Thai Salad	S-pure 豬頸肉泰式辣沙拉
+
+Somtum (601–608)
+點餐號碼	英文名稱	中文名稱
+601	Thai Spicy Corn Salad with Salted Egg	泰式鹹蛋辣味玉米沙拉
+602	Thai Papaya Salad	青木瓜沙拉
+603	Thai Papaya Salad with Salted Egg	鹹蛋青木瓜沙拉
+604	Thai Papaya Salad with Fresh River Crab	新鮮河蟹青木瓜沙拉
+605	Papaya Salad with Fresh River Crab	河蟹木瓜沙拉
+606	Papaya Salad with Pickled Fish Sauce	醃魚露木瓜沙拉
+607	Thai Papaya Salad and Fresh River Crab with Pickled Fish Sauce	泰式木瓜沙拉配河蟹與魚露
+608	Thai Papaya Salad with Rice Stick Noodles	涼拌青木瓜粉絲沙拉
+
+Sushi (701–712)
+點餐號碼	英文名稱	中文名稱
+701	Australian Wagyu Sushi	澳洲和牛壽司
+702	Salmon Original Sushi	鮭魚壽司
+703	Salmon Saikyo Sushi	西京味噌鮭魚壽司
+704	Salmon Spicy Sushi	辣味鮭魚壽司
+705	Hamachi Ikura Yuzu Sushi	鰤魚鮭魚卵柚子壽司
+706	Unagi Sushi	鰻魚壽司
+707	Akaebi Aburi Sushi	炙燒赤蝦壽司
+708	Salmon Roll	鮭魚壽司卷
+709	Mini Chirashi	迷你散壽司
+710	Gunkan-maki Hokkaido Scallop with Truffle Cream and Sweet CornSphere	軍艦卷 北海道干貝 搭配松露奶油與甜玉米球
+711	Crispy Soft-shell Crab, Mango and Avocado Salsa with Sushi Rice	酥脆軟殼蟹 搭配芒果酪梨莎莎壽司飯
+712	Higashi Inaniwa Udon with Shrimp Tempura	稻庭烏龍麵 搭配炸蝦
+
+Dessert (801–806)
+點餐號碼	英文名稱	中文名稱
+801	Brioche Toast with Salted Egg Sauce	鹹蛋奶黃布里歐法式吐司
+802	Brioche Banana with Almond Mousse	杏仁慕斯香蕉布里歐
+803	Chocolate Lava with Raspberry Sauce	巧克力熔岩蛋糕 搭配覆盆子醬
+804	Waffle Served with Caramel Sauce	焦糖鬆餅
+805	Apple Pie	蘋果派
+806	Pineapple Gazpacho	鳳梨冷湯
+
+Special Menu 2025 (901–915)
+點餐號碼	英文名稱	中文名稱
+901	Alaskan King Crab Gazpacho with Tomato Dashi	阿拉斯加帝王蟹冷湯 搭配番茄高湯
+902	Tomato-glazed Alaskan King Crab with Ikura and Carrot-Orange Reduction	蕃茄釉阿拉斯加帝王蟹 搭配鮭魚卵與胡蘿蔔橙汁
+903	Alaskan King Crab Orzo Pasta	阿拉斯加帝王蟹米型義大利麵
+905	S-pure Egg Tofu with Spanish Ibérico Ham and Onion Broth	S-pure 蛋豆腐 搭配西班牙伊比利火腿與洋蔥清湯
+906	Lumina Lamb Shortloin with Pommes Purée and Sauce Vierge	盧米娜羊里肌 搭配馬鈴薯泥與清爽醬汁
+907	Unagi Burger with Omelette and Sauerkraut	日本鰻魚漢堡 搭配蛋捲與酸菜
+908	Abalone Puff Pastry	鮑魚酥皮派
+909	Abalone Orzo Pasta with Pecorino Cheese	鮑魚米型義大利麵 搭配羊奶起司
+910	Acorn Fed Ibérico Chorizo - COVAP	橡果飼養伊比利臘腸
+911	Cha Tra Mue Semifredo	泰式手標茶半冷凍慕斯
+915	Spanish Ibérico Ham COVAP with Juicy Melon (Only Sat-Sun & Holidays)	西班牙伊比利火腿佐哈密瓜（僅週六日及假日供應）
