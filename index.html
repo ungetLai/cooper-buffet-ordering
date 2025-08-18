@@ -232,6 +232,44 @@
             transform: scale(1.05);
         }
 
+        .menu-view-container {
+            position: fixed;
+            bottom: 90px;
+            right: 20px;
+            background: #28a745;
+            color: white;
+            border-radius: 50px;
+            padding: 15px 20px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            cursor: pointer;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .menu-view-container:hover {
+            background: #218838;
+            transform: scale(1.05);
+        }
+
+        .history-container {
+            position: fixed;
+            bottom: 160px;
+            right: 20px;
+            background: #6f42c1;
+            color: white;
+            border-radius: 50px;
+            padding: 15px 20px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            cursor: pointer;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .history-container:hover {
+            background: #5a3292;
+            transform: scale(1.05);
+        }
+
         .cart-count {
             background: white;
             color: #ff6b6b;
@@ -291,12 +329,18 @@
         .cart-item-info {
             flex: 1;
             margin-right: 10px;
+            min-width: 0;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
         }
 
         .quantity-controls {
             display: flex;
             align-items: center;
             margin-right: 10px;
+            flex-shrink: 0;
+            min-width: 120px;
+            justify-content: center;
         }
 
         .quantity-btn {
@@ -333,6 +377,8 @@
             font-size: 12px;
             white-space: nowrap;
             flex-shrink: 0;
+            min-width: 50px;
+            text-align: center;
         }
 
         .remove-item:hover {
@@ -421,6 +467,72 @@
             border-bottom: none;
         }
 
+        .history-stats {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            border: 2px solid #e9ecef;
+        }
+
+        .history-title {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #495057;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .dish-counter {
+            background: #007bff;
+            color: white;
+            border-radius: 50%;
+            width: 25px;
+            height: 25px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 12px;
+            margin-left: 10px;
+            position: absolute;
+            right: 60px;
+            top: 10px;
+        }
+
+        .menu-item {
+            position: relative;
+        }
+
+        .history-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid #dee2e6;
+            font-size: 0.9em;
+        }
+
+        .history-item:last-child {
+            border-bottom: none;
+        }
+
+        .clear-history-btn {
+            background: #dc3545;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            padding: 8px 15px;
+            cursor: pointer;
+            font-size: 12px;
+            margin-top: 10px;
+            float: right;
+        }
+
+        .clear-history-btn:hover {
+            background: #c82333;
+        }
+
         .ordered-item-number {
             font-weight: bold;
             font-size: 2em;
@@ -507,6 +619,7 @@
             <div class="click-tip">
                 💡 點擊任何菜單項目即可加入購物車 | Click any menu item to add to cart
             </div>
+
 
             <div class="search-container">
                 <div class="search-box">
@@ -1333,6 +1446,16 @@
         </div>
     </div>
 
+    <!-- 歷史訂單按鈕 -->
+    <div class="history-container" id="historyButton" onclick="openHistory()" style="display: none;">
+        📊 歷史記錄
+    </div>
+
+    <!-- 觀看菜單按鈕 -->
+    <div class="menu-view-container" onclick="openMenuPDF()">
+        📋 觀看菜單
+    </div>
+
     <!-- 購物車按鈕 -->
     <div class="cart-container" id="cartButton" onclick="openCart()">
         🛒 購物車
@@ -1354,10 +1477,30 @@
         </div>
     </div>
 
+    <!-- 歷史訂單彈窗 -->
+    <div id="historyModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeHistory()">&times;</span>
+            <h2>📊 點餐歷史記錄</h2>
+            <div class="history-stats">
+                <div id="historyContent"></div>
+                <button class="clear-history-btn" onclick="clearHistory()">清除記錄</button>
+                <div style="clear: both;"></div>
+            </div>
+        </div>
+    </div>
+
     <script>
         // 全域變數
         let cart = [];
         let currentOrder = null;
+        let orderHistory = JSON.parse(localStorage.getItem('orderHistory') || '[]');
+        let dishStats = JSON.parse(localStorage.getItem('dishStats') || '{}');
+        
+        // 打開菜單PDF功能
+        function openMenuPDF() {
+            window.open('https://online.fliphtml5.com/imgdc/warq/#p=1', '_blank');
+        }
         
         // 搜尋功能
         const searchInput = document.getElementById('searchInput');
@@ -1532,6 +1675,15 @@
             document.getElementById('cartModal').style.display = 'none';
         }
 
+        function openHistory() {
+            document.getElementById('historyModal').style.display = 'block';
+            updateHistoryStats();
+        }
+
+        function closeHistory() {
+            document.getElementById('historyModal').style.display = 'none';
+        }
+
         function submitOrder() {
             const tableNumber = document.getElementById('tableNumber').value.trim();
             
@@ -1591,6 +1743,11 @@
             document.getElementById('orderPage').classList.remove('active');
             document.getElementById('menuPage').classList.add('active');
             
+            // 將當前訂單加入歷史記錄
+            if (currentOrder) {
+                saveOrderToHistory(currentOrder);
+            }
+            
             // 清空購物車和勾選狀態
             cart = [];
             updateCartCount();
@@ -1603,6 +1760,130 @@
             
             // 清空桌號輸入
             document.getElementById('tableNumber').value = '';
+            
+            // 更新歷史統計顯示
+            updateHistoryStats();
+            updateDishCounters();
+        }
+
+        // 儲存訂單到歷史記錄
+        function saveOrderToHistory(order) {
+            orderHistory.push({
+                ...order,
+                completedTime: new Date().toLocaleString('zh-TW')
+            });
+            
+            // 更新菜品統計
+            order.items.forEach(item => {
+                const key = item.number;
+                if (dishStats[key]) {
+                    dishStats[key].count += item.quantity;
+                } else {
+                    dishStats[key] = {
+                        number: item.number,
+                        en: item.en,
+                        zh: item.zh,
+                        count: item.quantity
+                    };
+                }
+            });
+            
+            // 儲存到 localStorage
+            localStorage.setItem('orderHistory', JSON.stringify(orderHistory));
+            localStorage.setItem('dishStats', JSON.stringify(dishStats));
+        }
+
+        // 更新歷史統計顯示
+        function updateHistoryStats() {
+            const historyButton = document.getElementById('historyButton');
+            const historyContent = document.getElementById('historyContent');
+            
+            if (orderHistory.length === 0) {
+                historyButton.style.display = 'none';
+                historyContent.innerHTML = '<p style="text-align: center; color: #666;">尚無點餐記錄</p>';
+                return;
+            }
+            
+            historyButton.style.display = 'block';
+            
+            let historyHTML = '';
+            // 顯示最近的訂單
+            const recentOrders = orderHistory.slice(-5).reverse();
+            
+            historyHTML += '<div style="margin-bottom: 15px;"><strong>最近訂單：</strong></div>';
+            recentOrders.forEach((order, index) => {
+                const totalItems = order.items.reduce((sum, item) => sum + item.quantity, 0);
+                historyHTML += `
+                    <div class="history-item">
+                        <div>
+                            <strong>桌號 ${order.tableNumber}</strong> - ${totalItems} 道菜
+                            <br><small>${order.completedTime}</small>
+                        </div>
+                        <!--
+                        <div style="font-size: 12px; color: #666;">
+                            ${order.items.slice(0, 2).map(item => `${item.number}`).join(', ')}${order.items.length > 2 ? '...' : ''}
+                        </div>
+                        -->
+                    </div>
+                `;
+            });
+            
+            // 顯示熱門菜品
+            const popularDishes = Object.values(dishStats)
+                .sort((a, b) => b.count - a.count)
+                .slice(0, 10);
+            
+            if (popularDishes.length > 0) {
+                historyHTML += '<div style="margin: 20px 0 10px 0;"><strong>熱門菜品統計：</strong></div>';
+                popularDishes.forEach(dish => {
+                    historyHTML += `
+                        <div class="history-item">
+                            <div>
+                                <strong>${dish.number}</strong> - ${dish.zh}
+                                <br><small>${dish.en}</small>
+                            </div>
+                            <div style="font-weight: bold; color: #007bff;">
+                                ${dish.count} 次
+                            </div>
+                        </div>
+                    `;
+                });
+            }
+            
+            historyContent.innerHTML = historyHTML;
+        }
+
+        // 更新菜品計數器
+        function updateDishCounters() {
+            // 移除所有現有的計數器
+            document.querySelectorAll('.dish-counter').forEach(counter => {
+                counter.remove();
+            });
+            
+            // 為有統計的菜品添加計數器
+            Object.values(dishStats).forEach(dish => {
+                const menuItem = document.querySelector(`[data-number="${dish.number}"]`);
+                if (menuItem) {
+                    const counter = document.createElement('div');
+                    counter.className = 'dish-counter';
+                    counter.textContent = dish.count;
+                    counter.title = `已點 ${dish.count} 次`;
+                    menuItem.appendChild(counter);
+                }
+            });
+        }
+
+        // 清除歷史記錄
+        function clearHistory() {
+            if (confirm('確定要清除所有點餐記錄嗎？')) {
+                orderHistory = [];
+                dishStats = {};
+                localStorage.removeItem('orderHistory');
+                localStorage.removeItem('dishStats');
+                updateHistoryStats();
+                updateDishCounters();
+                closeHistory();
+            }
         }
 
         // 監聽菜單項目點擊
@@ -1635,14 +1916,21 @@
 
         // 點擊模態框外部關閉
         window.onclick = function(event) {
-            const modal = document.getElementById('cartModal');
-            if (event.target === modal) {
+            const cartModal = document.getElementById('cartModal');
+            const historyModal = document.getElementById('historyModal');
+            
+            if (event.target === cartModal) {
                 closeCart();
+            }
+            if (event.target === historyModal) {
+                closeHistory();
             }
         }
 
         // 初始化
         updateCartCount();
+        updateHistoryStats();
+        updateDishCounters();
     </script>
 </body>
 </html>
