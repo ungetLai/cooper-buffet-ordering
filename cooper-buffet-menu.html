@@ -1,0 +1,1648 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cooper Buffet - 泰國曼谷菜單</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Microsoft YaHei', Arial, sans-serif;
+            line-height: 1.6;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #ff6b6b, #ffa500);
+            color: white;
+            text-align: center;
+            padding: 30px;
+            position: relative;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.1);
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .subtitle {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .search-container {
+            padding: 20px;
+            background: #f8f9fa;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .search-box {
+            width: 100%;
+            max-width: 500px;
+            margin: 0 auto;
+            position: relative;
+            display: block;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 15px 20px;
+            border: 2px solid #ddd;
+            border-radius: 50px;
+            font-size: 16px;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .search-input:focus {
+            border-color: #ff6b6b;
+            box-shadow: 0 0 0 3px rgba(255, 107, 107, 0.1);
+        }
+
+        .menu-content {
+            padding: 30px;
+        }
+
+        .category {
+            margin-bottom: 40px;
+            background: #fff;
+            border-radius: 10px;
+            border-left: 5px solid #ff6b6b;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .category-header {
+            background: linear-gradient(90deg, #ff6b6b, #ffa500);
+            color: white;
+            padding: 20px;
+            border-radius: 10px 10px 0 0;
+            margin: 0;
+        }
+
+        .category-title {
+            font-size: 1.8em;
+            font-weight: bold;
+            margin: 0;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+        }
+
+        .menu-items {
+            padding: 20px;
+        }
+
+        .menu-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+            transition: all 0.3s ease;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .menu-item:last-child {
+            border-bottom: none;
+        }
+
+        .menu-item:hover {
+            background: #f8f9fa;
+            padding-left: 10px;
+            border-radius: 8px;
+        }
+
+        .menu-item:active {
+            transform: scale(0.98);
+        }
+
+        .menu-item.in-cart {
+            background: linear-gradient(90deg, #e8f5e8, #f0f8f0);
+            border-left: 4px solid #28a745;
+        }
+
+        .menu-item.in-cart .item-number {
+            background: #28a745;
+        }
+
+        .item-number {
+            background: #ff6b6b;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-weight: bold;
+            min-width: 50px;
+            text-align: center;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+
+        .item-details {
+            flex: 1;
+        }
+
+        .item-name-en {
+            font-weight: bold;
+            color: #333;
+            font-size: 1.1em;
+            margin-bottom: 5px;
+        }
+
+        .item-name-zh {
+            color: #666;
+            font-size: 1em;
+        }
+
+        .add-indicator {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: #28a745;
+            color: white;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .menu-item.in-cart .add-indicator {
+            display: flex;
+        }
+
+        .cart-container {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #ff6b6b;
+            color: white;
+            border-radius: 50px;
+            padding: 15px 20px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            cursor: pointer;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .cart-container:hover {
+            background: #e55555;
+            transform: scale(1.05);
+        }
+
+        .cart-count {
+            background: white;
+            color: #ff6b6b;
+            border-radius: 50%;
+            width: 25px;
+            height: 25px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-left: 10px;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+        }
+
+        .modal-content {
+            background: white;
+            margin: 5% auto;
+            padding: 30px;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 500px;
+            max-height: 80%;
+            overflow-y: auto;
+        }
+
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .close:hover {
+            color: #000;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+            min-height: 60px;
+        }
+
+        .cart-item-info {
+            flex: 1;
+            margin-right: 10px;
+        }
+
+        .quantity-controls {
+            display: flex;
+            align-items: center;
+            margin-right: 10px;
+        }
+
+        .quantity-btn {
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        .quantity-btn:hover {
+            background: #0056b3;
+        }
+
+        .quantity-display {
+            margin: 0 10px;
+            font-weight: bold;
+            font-size: 16px;
+            min-width: 20px;
+            text-align: center;
+        }
+
+        .remove-item {
+            background: #ff4444;
+            color: white;
+            border: none;
+            border-radius: 20px;
+            padding: 5px 10px;
+            cursor: pointer;
+            font-size: 12px;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .remove-item:hover {
+            background: #e03333;
+        }
+
+        .table-input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 16px;
+            margin: 15px 0;
+        }
+
+        .order-btn, .checkout-btn, .back-btn {
+            width: 100%;
+            padding: 15px;
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+
+        .order-btn:hover, .checkout-btn:hover {
+            background: #e55555;
+        }
+
+        .back-btn {
+            background: #6c757d;
+        }
+
+        .back-btn:hover {
+            background: #5a6268;
+        }
+
+        .order-summary {
+            text-align: center;
+            padding: 30px;
+        }
+
+
+        .table-number {
+            font-size: 4em;
+            font-weight: bold;
+            color: #ff6b6b;
+            margin: 30px 0;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            background: linear-gradient(90deg, #fff3cd, #ffeaa7);
+            padding: 20px;
+            border-radius: 15px;
+            border: 3px solid #ff6b6b;
+        }
+
+        .ordered-items {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: left;
+        }
+
+        .ordered-item {
+            display: flex;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 2px solid #ddd;
+            font-size: 1.3em;
+        }
+
+        .quantity-badge {
+            background: #ff6b6b;
+            color: white;
+            padding: 2px 8px;
+            border-radius: 15px;
+            font-size: 0.8em;
+            font-weight: bold;
+            margin-left: 10px;
+        }
+
+        .ordered-item:last-child {
+            border-bottom: none;
+        }
+
+        .ordered-item-number {
+            font-weight: bold;
+            font-size: 2em;
+            color: #ff6b6b;
+            margin-right: 15px;
+            display: inline-block;
+            min-width: 80px;
+            text-align: center;
+            background: #fff;
+            border: 2px solid #ff6b6b;
+            border-radius: 10px;
+            padding: 10px;
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 40px;
+            color: #999;
+            font-size: 1.2em;
+        }
+
+        .footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .click-tip {
+            text-align: center;
+            background: #e3f2fd;
+            color: #1565c0;
+            padding: 15px;
+            margin: 20px;
+            border-radius: 10px;
+            border: 1px solid #bbdefb;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+
+            h1 {
+                font-size: 2em;
+            }
+
+            .menu-content {
+                padding: 20px;
+            }
+
+            .menu-item {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .item-number {
+                margin-bottom: 10px;
+            }
+
+            .add-indicator {
+                top: 20px;
+            }
+        }
+
+        .highlight {
+            background-color: yellow;
+            padding: 2px 4px;
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 菜單頁面 -->
+        <div id="menuPage" class="page active">
+            <div class="header">
+                <div class="header-content">
+                    <h1>🍽️ Cooper Buffet</h1>
+                    <p class="subtitle">泰國曼谷精緻自助餐廳菜單</p>
+                </div>
+            </div>
+
+            <div class="click-tip">
+                💡 點擊任何菜單項目即可加入購物車 | Click any menu item to add to cart
+            </div>
+
+            <div class="search-container">
+                <div class="search-box">
+                    <input type="text" class="search-input" id="searchInput" placeholder="搜尋菜單項目... (可搜尋編號、英文名稱或中文名稱)">
+                </div>
+            </div>
+
+            <div class="menu-content" id="menuContent">
+                <!-- Grilled & Smoked -->
+                <div class="category" data-category="grilled">
+                    <div class="category-header">
+                        <h2 class="category-title">🔥 Grilled & Smoked (101 - 103)</h2>
+                    </div>
+                    <div class="menu-items">
+                        <div class="menu-item" data-number="101" data-en="Australian Striploin Steak" data-zh="澳洲牛紐約客牛排（沙朗）">
+                            <span class="item-number">101</span>
+                            <div class="item-details">
+                                <div class="item-name-en">Australian Striploin Steak</div>
+                                <div class="item-name-zh">澳洲牛紐約客牛排（沙朗）</div>
+                            </div>
+                            <div class="add-indicator">✓</div>
+                        </div>
+                        <div class="menu-item" data-number="102" data-en="S-pure Pink Pork Tonkatsu" data-zh="粉紅豬腰內炸豬排">
+                            <span class="item-number">102</span>
+                            <div class="item-details">
+                                <div class="item-name-en">S-pure Pink Pork Tonkatsu</div>
+                                <div class="item-name-zh">粉紅豬腰內炸豬排</div>
+                            </div>
+                            <div class="add-indicator">✓</div>
+                        </div>
+                        <div class="menu-item" data-number="103" data-en="Wagyu Hamburg with Onsen Egg and Japanese Curry Sauce" data-zh="和牛漢堡排配溫泉蛋與日式咖哩醬">
+                            <span class="item-number">103</span>
+                            <div class="item-details">
+                                <div class="item-name-en">Wagyu Hamburg with Onsen Egg and Japanese Curry Sauce</div>
+                                <div class="item-name-zh">和牛漢堡排配溫泉蛋與日式咖哩醬</div>
+                            </div>
+                            <div class="add-indicator">✓</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Teppanyaki & Baked -->
+                <div class="category" data-category="teppanyaki">
+                    <div class="category-header">
+                        <h2 class="category-title">🍳 Teppanyaki & Baked (201–211)</h2>
+                    </div>
+                    <div class="menu-items">
+                        <div class="menu-item" data-number="201" data-en="Seared Seabass with Tom Yum Sauce" data-zh="鱸魚佐冬蔭醬">
+                            <span class="item-number">201</span>
+                            <div class="item-details">
+                                <div class="item-name-en">Seared Seabass with Tom Yum Sauce</div>
+                                <div class="item-name-zh">鱸魚佐冬蔭醬</div>
+                            </div>
+                            <div class="add-indicator">✓</div>
+                        </div>
+                        <div class="menu-item" data-number="202" data-en="Sea Bass Beurre Blanc" data-zh="鱸魚佐奶油白醬">
+                            <span class="item-number">202</span>
+                            <div class="item-details">
+                                <div class="item-name-en">Sea Bass Beurre Blanc</div>
+                                <div class="item-name-zh">鱸魚佐奶油白醬</div>
+                            </div>
+                            <div class="add-indicator">✓</div>
+                        </div>
+                        <div class="menu-item" data-number="203" data-en="Maguro Steak" data-zh="鮪魚排">
+                            <span class="item-number">203</span>
+                            <div class="item-details">
+                                <div class="item-name-en">Maguro Steak</div>
+                                <div class="item-name-zh">鮪魚排</div>
+                            </div>
+                            <div class="add-indicator">✓</div>
+                        </div>
+                        <div class="menu-item" data-number="204" data-en="Pan-seared Norwegian Fjord Trout Fish Veloute, Yuzu Foam" data-zh="香煎挪威峽灣鱒魚 配魚肉濃湯與柚子泡沫">
+                            <span class="item-number">204</span>
+                            <div class="item-details">
+                                <div class="item-name-en">Pan-seared Norwegian Fjord Trout Fish Veloute, Yuzu Foam</div>
+                                <div class="item-name-zh">香煎挪威峽灣鱒魚 配魚肉濃湯與柚子泡沫</div>
+                            </div>
+                            <div class="add-indicator">✓</div>
+                        </div>
+                        <div class="menu-item" data-number="205" data-en="Chicken Thigh Black Pepper with Chestnut and Lemon Foam" data-zh="黑胡椒雞腿 搭配栗子與檸檬泡沫">
+                            <span class="item-number">205</span>
+                            <div class="item-details">
+                                <div class="item-name-en">Chicken Thigh Black Pepper with Chestnut and Lemon Foam</div>
+                                <div class="item-name-zh">黑胡椒雞腿 搭配栗子與檸檬泡沫</div>
+                            </div>
+                            <div class="add-indicator">✓</div>
+                        </div>
+                        <div class="menu-item" data-number="206" data-en="Smoked Duck Breast with Orange Sauce" data-zh="橙汁燻鴨胸">
+                            <span class="item-number">206</span>
+                            <div class="item-details">
+                                <div class="item-name-en">Smoked Duck Breast with Orange Sauce</div>
+                                <div class="item-name-zh">橙汁燻鴨胸</div>
+                            </div>
+                            <div class="add-indicator">✓</div>
+                        </div>
+                        <div class="menu-item" data-number="207" data-en="Hokkaido Scallop A La Plancha Cauliflower, Raisin Purée" data-zh="香煎北海道干貝 搭配花椰菜與葡萄乾泥">
+                            <span class="item-number">207</span>
+                            <div class="item-details">
+                                <div class="item-name-en">Hokkaido Scallop A La Plancha Cauliflower, Raisin Purée</div>
+                                <div class="item-name-zh">香煎北海道干貝 搭配花椰菜與葡萄乾泥</div>
+                            </div>
+                            <div class="add-indicator">✓</div>
+                        </div>
+                        <div class="menu-item" data-number="208" data-en="Crispy Tofu Foie Gras with White Truffle Emulsion Shimeji Mushroom Crispy Leak" data-zh="松露豆腐鵝肝 搭配鴻喜菇與酥脆韭蔥">
+                            <span class="item-number">208</span>
+                            <div class="item-details">
+                                <div class="item-name-en">Crispy Tofu Foie Gras with White Truffle Emulsion Shimeji Mushroom Crispy Leak</div>
+                                <div class="item-name-zh">松露豆腐鵝肝 搭配鴻喜菇與酥脆韭蔥</div>
+                            </div>
+                            <div class="add-indicator">✓</div>
+                        </div>
+                        <div class="menu-item" data-number="209" data-en="Carving Trio Pork" data-zh="烤三拼豬肉">
+                            <span class="item-number">209</span>
+                            <div class="item-details">
+                                <div class="item-name-en">Carving Trio Pork</div>
+                                <div class="item-name-zh">烤三拼豬肉</div>
+                            </div>
+                            <div class="add-indicator">✓</div>
+                        </div>
+                        <div class="menu-item" data-number="210" data-en="Wet-aged Seabass with Argentinian Prawn and Porcini Cream" data-zh="濕式熟成鱸魚 搭配阿根廷蝦與牛肝菌奶油">
+                            <span class="item-number">210</span>
+                            <div class="item-details">
+                                <div class="item-name-en">Wet-aged Seabass with Argentinian Prawn and Porcini Cream</div>
+                                <div class="item-name-zh">濕式熟成鱸魚 搭配阿根廷蝦與牛肝菌奶油</div>
+                            </div>
+                            <div class="add-indicator">✓</div>
+                        </div>
+                        <div class="menu-item" data-number="211" data-en="Wagyu Beef Rouladen, Japanese Curry and Pecorino Cheese Foam" data-zh="和牛肉捲 搭配日式咖哩與羊奶起司泡沫">
+                            <span class="item-number">211</span>
+                            <div class="item-details">
+                                <div class="item-name-en">Wagyu Beef Rouladen, Japanese Curry and Pecorino Cheese Foam</div>
+                                <div class="item-name-zh">和牛肉捲 搭配日式咖哩與羊奶起司泡沫</div>
+                            </div>
+                            <div class="add-indicator">✓</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pad Thai & Kapao -->
+                <div class="category" data-category="padthai">
+                    <div class="category-header">
+                        <h2 class="category-title">🍜 Pad Thai & Kapao (301–306)</h2>
+                    </div>
+                    <div class="menu-items">
+                        <div class="menu-item" data-number="301" data-en="Pad Thai with Soft-shell Crab" data-zh="軟殼蟹炒河粉">
+                            <span class="item-number">301</span>
+                            <div class="item-details">
+                                <div class="item-name-en">Pad Thai with Soft-shell Crab</div>
+                                <div class="item-name-zh">軟殼蟹炒河粉</div>
+                            </div>
+                            <div class="add-indicator">✓</div>
+                        </div>
+                        <div class="menu-item" data-number="302" data-en="Stir-fried Wagyu with Spicy Holy Basil and Onsen Egg" data-zh="辣味九層塔炒和牛 搭配溫泉蛋">
+                            <span class="item-number">302</span>
+                            <div class="item-details">
+                                <div class="item-name-en">Stir-fried Wagyu with Spicy Holy Basil and Onsen Egg</div>
+                                <div class="item-name-zh">辣味九層塔炒和牛 搭配溫泉蛋</div>
+                            </div>
+                            <div class="add-indicator">✓</div>
+                        </div>
+                        <div class="menu-item" data-number="303" data-en="Stir-fried Beef Tongue with Spicy Holy Basil and Onsen Egg" data-zh="辣味九層塔炒牛舌 搭配溫泉蛋">
+                            <span class="item-number">303</span>
+                            <div class="item-details">
+                                <div class="item-name-en">Stir-fried Beef Tongue with Spicy Holy Basil and Onsen Egg</div>
+                                <div class="item-name-zh">辣味九層塔炒牛舌 搭配溫泉蛋</div>
+                            </div>
+                            <div class="add-indicator">✓</div>
+                        </div>
+                        <div class="menu-item" data-number="304" data-en="Stir-fried Pork with Spicy Holy Basil and Onsen Egg" data-zh="辣味九層塔炒豬肉 搭配溫泉蛋">
+                            <span class="item-number">304</span>
+                            <div class="item-details">
+                                <div class="item-name-en">Stir-fried Pork with Spicy Holy Basil and Onsen Egg</div>
+                                <div class="item-name-zh">辣味九層塔炒豬肉 搭配溫泉蛋</div>
+                            </div>
+                            <div class="add-indicator">✓</div>
+                        </div>
+                        <div class="menu-item" data-number="305" data-en="Stir-fried rice with Beef Fat" data-zh="牛油炒飯">
+                            <span class="item-number">305</span>
+                            <div class="item-details">
+                                <div class="item-name-en">Stir-fried rice with Beef Fat</div>
+                                <div class="item-name-zh">牛油炒飯</div>
+                            </div>
+                            <div class="add-indicator">✓</div>
+                        </div>
+                        <div class="menu-item" data-number="306" data-en="Tom Yum" data-zh="冬蔭湯">
+                            <span class="item-number">306</span>
+                            <div class="item-details">
+                                <div class="item-name-en">Tom Yum</div>
+                                <div class="item-name-zh">冬蔭湯</div>
+                            </div>
+                            <div class="add-indicator">✓</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pasta -->
+                <div class="category" data-category="pasta">
+                    <div class="category-header">
+                        <h2 class="category-title">🍝 Pasta (401–413)</h2>
+                    </div>
+                    <div class="menu-items">
+                        <div class="menu-item" data-number="401" data-en="Spaghetti Australian Wagyu White Wine" data-zh="澳洲和牛白酒義大利麵">
+                            <span class="item-number">401</span>
+                            <div class="item-details">
+                                <div class="item-name-en">Spaghetti Australian Wagyu White Wine</div>
+                                <div class="item-name-zh">澳洲和牛白酒義大利麵</div>
+                            </div>
+                            <div class="add-indicator">✓</div>
+                        </div>
+                        <div class="menu-item" data-number="402" data-en="Spaghetti Smoked Bacon White Wine" data-zh="煙燻培根白酒義大利麵">
+                            <span class="item-number">402</span>
+                            <div class="item-details">
+                                <div class="item-name-en">Spaghetti Smoked Bacon White Wine</div>
+                                <div class="item-name-zh">煙燻培根白酒義大利麵</div>
+                            </div>
+                            <div class="add-indicator">✓</div>
+                        </div>
+                        <div class="menu-item" data-number="403" data-en="Black Fettuccine Seafood" data-zh="黑色寬麵海鮮">
+                            <span class="item-number">403</span>
+                            <div class="item-details">
+                                <div class="item-name-en">Black Fettuccine Seafood</div>
+                                <div class="item-name-zh">黑色寬麵海鮮</div>
+                            </div>
+                            <div class="add-indicator">✓</div>
+                        </div>
+                        <div class="menu-item" data-number="404" data-en="Spaghetti Nero Seafood" data-zh="黑色義大利麵海鮮">
+                            <span class="item-number">404</span>
+                            <div class="item-details">
+                                <div class="item-name-en">Spaghetti Nero Seafood</div>
+                                <div class="item-name-zh">黑色義大利麵海鮮</div>
+                            </div>
+                            <div class="add-indicator">✓</div>
+                        </div>
+                        <div class="menu-item" data-number="405" data-en="Ravioli Spinach Cheese with Bacon and Cherry Tomato Sauce" data-zh="菠菜起司培根義大利餃 搭配櫻桃番茄醬">
+                            <span class="item-number">405</span>
+                            <div class="item-details">
+                                <div class="item-name-en">Ravioli Spinach Cheese with Bacon and Cherry Tomato Sauce</div>
+                                <div class="item-name-zh">菠菜起司培根義大利餃 搭配櫻桃番茄醬</div>
+                            </div>
+                            <div class="add-indicator">✓</div>
+                        </div>
+                        <div class="menu-item" data-number="406" data-en="Spaghetti Carbonara" data-zh="卡邦尼義大利麵">
+                            <span class="item-number">406</span>
+                            <div class="item-details">
+                                <div class="item-name-en">Spaghetti Carbonara</div>
+                                <div class="item-name-zh">卡邦尼義大利麵</div>
+                            </div>
+                            <div class="add-indicator">✓</div>
+                        </div>
+                        <div class="menu-item" data-number="407" data-en="Angel Hair Truffle" data-zh="松露天使細麵">
+                            <span class="item-number">407</span>
+                            <div class="item-details">
+                                <div class="item-name-en">Angel Hair Truffle</div>
+                                <div class="item-name-zh">松露天使細麵</div>
+                            </div>
+                            <div class="add-indicator">✓</div>
+                        </div>
+                        <div class="menu-item" data-number="408" data-en="Fettuccine Hokkaido Scallop Truffle" data-zh="北海道干貝松露寬麵">
+                            <span class="item-number">408</span>
+                            <div class="item-details">
+                                <div class="item-name-en">Fettuccine Hokkaido Scallop Truffle</div>
+                                <div class="item-name-zh">北海道干貝松露寬麵</div>
+                            </div>
+                            <div class="add-indicator">✓</div>
+                        </div>
+                        <div class="menu-item" data-number="409" data-en="Bucket Shrimp" data-zh="桶蝦義大利麵">
+                            <span class="item-number">409</span>
+                            <div class="item-details">
+                                <div class="item-name-en">Bucket Shrimp</div>
+                                <div class="item-name-zh">桶蝦義大利麵</div>
+                            </div>
+                            <div class="add-indicator">✓</div>
+                        </div>
+                        <div class="menu-item" data-number="410" data-en="Sakura Ebi Capellini" data-zh="櫻花蝦細義大利麵">
+                            <span class="item-number">410</span>
+                            <div class="item-details">
+                                <div class="item-name-en">Sakura Ebi Capellini</div>
+                                <div class="item-name-zh">櫻花蝦細義大利麵</div>
+                            </div>
+                            <div class="add-indicator">✓</div>
+                        </div>
+                        <div class="menu-item" data-number="411" data-en="Seafood Singapore Laksa Linguine" data-zh="海鮮星洲叻沙細扁麵">
+                            <span class="item-number">411</span>
+                            <div class="item-details">
+                                <div class="item-name-en">Seafood "Singapore Laksa" Linguine</div>
+                                <div class="item-name-zh">海鮮星洲叻沙細扁麵</div>
+                            </div>
+                            <div class="add-indicator">✓</div>
+                        </div>
+                        <div class="menu-item" data-number="412" data-en="Spanish Iberico Ham and Porcini Spaghetti with Onion Marmalade" data-zh="伊比利火腿牛肝菌義大利麵 搭配洋蔥果醬">
+                            <span class="item-number">412</span>
+                            <div class="item-details">
+                                <div class="item-name-en">Spanish Iberico Ham and Porcini Spaghetti with Onion Marmalade</div>
+                                <div class="item-name-zh">伊比利火腿牛肝菌義大利麵 搭配洋蔥果醬</div>
+                            </div>
+                            <div class="add-indicator">✓</div>
+                        </div>
+                        <div class="menu-item" data-number="413" data-en="Fresh Squid with Risoni and Tomato Butter Sauce" data-zh="新鮮魷魚米型義大利麵 搭配番茄奶油醬">
+                            <span class="item-number">413</span>
+                            <div class="item-details">
+                                <div class="item-name-en">Fresh Squid with Risoni and Tomato Butter Sauce</div>
+                                <div class="item-name-zh">新鮮魷魚米型義大利麵 搭配番茄奶油醬</div>
+                            </div>
+                            <div class="add-indicator">✓</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Salad -->
+                <div class="category" data-category="salad">
+                    <div class="category-header">
+                        <h2 class="category-title">🥗 Salad (501–517)</h2>
+                    </div>
+                    <div class="menu-items">
+                        <div class="menu-item" data-number="501" data-en="Soft-shell Crab Salad with Wasabi Mayo" data-zh="芥末美乃滋軟殼蟹沙拉">
+                            <span class="item-number">501</span>
+                            <div class="item-details">
+                                <div class="item-name-en">Soft-shell Crab Salad with Wasabi Mayo</div>
+                                <div class="item-name-zh">芥末美乃滋軟殼蟹沙拉</div>
+                            </div>
+                            <div class="add-indicator">✓</div>
+                        </div>
+                        <div class="menu-item" data-number="502" data-en="Smoked Duck Breast Baked Carrot, Mustard Yuzu Dressing" data-zh="燻鴨胸胡蘿蔔沙拉 搭配芥末柚子醬">
+                            <span class="item-number">502</span>
+                            <div class="item-details">
+                                <div class="item-name-en">Smoked Duck Breast Baked Carrot, Mustard Yuzu Dressing</div>
+                                <div class="item-name-zh">燻鴨胸胡蘿蔔沙拉 搭配芥末柚子醬</div>
+                            </div>
+                            <div class="add-indicator">✓</div>
+                        </div>
+                        <div class="menu-item" data-number="503" data-en="Caesar Salad" data-zh="凱薩沙拉">
+                            <span class="item-number">503</span>
+                            <div class="item-details">
+                                <div class="item-name-en">Caesar Salad</div>
+                                <div class="item-name-zh">凱薩沙拉</div>
+                            </div>
+                            <div class="add-indicator">✓</div>
+                        </div>
+                        <div class="menu-item" data-number="504" data-en="Maguro Salad with Japanese Pumpkin Sauce" data-zh="鮪魚沙拉 搭配南瓜醬">
+                            <span class="item-number">504</span>
+                            <div class="item-details">
+                                <div class="item-name-en">Maguro Salad with Japanese Pumpkin Sauce</div>
+                                <div class="item-name-zh">鮪魚沙拉 搭配南瓜醬</div>
+                            </div>
+                            <div class="add-indicator">✓</div>
+                        </div>
+                        <div class="menu-item" data-number="505" data-en="Nicoise Salad with Tuna Tataki" data-zh="尼斯沙拉 搭配鮪魚塔塔">
+                            <span class="item-number">505</span>
+                            <div class="item-details">
+                                <div class="item-name-en">Nicoise Salad with Tuna Tataki</div>
+                                <div class="item-name-zh">尼斯沙拉 搭配鮪魚塔塔</div>
+                            </div>
+                            <div class="add-indicator">✓</div>
+                        </div>
+                        <div class="menu-item" data-number="506" data-en="Ham Cheese Croffle Truffle Mayo Sauce" data-zh="火腿起司可頌鬆餅 搭配松露美乃滋">
+                            <span class="item-number">506</span>
+                            <div class="item-details">
+                                <div class="item-name-en">Ham Cheese Croffle Truffle Mayo Sauce</div>
+                                <div class="item-name-zh">火腿起司可頌鬆餅 搭配松露美乃滋</div>
+                            </div>
+                            <div class="add-indicator">✓</div>
+                        </div>
+                        <div class="menu-item" data-number="507" data-en="Hokkaido Scallop Hijiki Seaweed Sesame Passion Fruit" data-zh="北海道干貝羊栖菜沙拉 搭配百香芝麻醬">
+                            <span class="item-number">507</span>
+                            <div class="item-details">
+                                <div class="item-name-en">Hokkaido Scallop Hijiki Seaweed Sesame Passion Fruit</div>
+                                <div class="item-name-zh">北海道干貝羊栖菜沙拉 搭配百香芝麻醬</div>
+                            </div>
+                            <div class="add-indicator">✓</div>
+                        </div>
+                        <div class="menu-item" data-number="508" data-en="Wet-aged Seabass Tartare, Spicy Coconut with Avocado" data-zh="濕式熟成鱸魚塔塔 搭配椰子辣醬與酪梨">
+                            <span class="item-number">508</span>
+                            <div class="item-details">
+                                <div class="item-name-en">Wet-aged Seabass Tartare, Spicy Coconut with Avocado</div>
+                                <div class="item-name-zh">濕式熟成鱸魚塔塔 搭配椰子辣醬與酪梨</div>
+                            </div>
+                            <div class="add-indicator">✓</div>
+                        </div>
+                        <div class="menu-item" data-number="509" data-en="Cured Wet-aged Seabass, Grapes with Tomato Essence" data-zh="醃製濕式熟成鱸魚 搭配葡萄與番茄精華">
+                            <span class="item-number">509</span>
+                            <div class="item-details">
+                                <div class="item-name-en">Cured Wet-aged Seabass, Grapes with Tomato Essence</div>
+                                <div class="item-name-zh">醃製濕式熟成鱸魚 搭配葡萄與番茄精華</div>
+                            </div>
+                            <div class="add-indicator">✓</div>
+                        </div>
+                        <div class="menu-item" data-number="510" data-en="Cured Hamachi Sushi Roll" data-zh="醃製鰤魚壽司卷">
+                            <span class="item-number">510</span>
+                            <div class="item-details">
+                                <div class="item-name-en">Cured Hamachi Sushi Roll</div>
+                                <div class="item-name-zh">醃製鰤魚壽司卷</div>
+                            </div>
+                            <div class="add-indicator">✓</div>
+                        </div>
+                        <div class="menu-item" data-number="511" data-en="Argentinian Prawn, Bonito Cream and Sweet Corn" data-zh="阿根廷蝦 搭配柴魚奶油與甜玉米">
+                            <span class="item-number">511</span>
+                            <div class="item-details">
+                                <div class="item-name-en">Argentinian Prawn, Bonito Cream and Sweet Corn</div>
+                                <div class="item-name-zh">阿根廷蝦 搭配柴魚奶油與甜玉米</div>
+                            </div>
+                            <div class="add-indicator">✓</div>
+                        </div>
+                        <div class="menu-item" data-number="512" data-en="Argentinian Prawn Tartare, Green Pea and Wasabi Foam" data-zh="阿根廷蝦塔塔 搭配青豆與芥末泡沫">
+                            <span class="item-number">512</span>
+                            <div class="item-details">
+                                <div class="item-name-en">Argentinian Prawn Tartare, Green Pea and Wasabi Foam</div>
+                                <div class="item-name-zh">阿根廷蝦塔塔 搭配青豆與芥末泡沫</div>
+                            </div>
+                            <div class="add-indicator">✓</div>
+                        </div>
+                        <div class="menu-item" data-number="513" data-en="Pecorino Custard, Asparagus Salad and Arugula Foam" data-zh="羊奶起司布丁 搭配蘆筍沙拉與芝麻葉泡沫">
+                            <span class="item-number">513</span>
+                            <div class="item-details">
+                                <div class="item-name-en">Pecorino Custard, Asparagus Salad and Arugula Foam</div>
+                                <div class="item-name-zh">羊奶起司布丁 搭配蘆筍沙拉與芝麻葉泡沫</div>
+                            </div>
+                            <div class="add-indicator">✓</div>
+                        </div>
+                        <div class="menu-item" data-number="514" data-en="Seasonal Fruit" data-zh="時令水果">
+                            <span class="item-number">514</span>
+                            <div class="item-details">
+                                <div class="item-name-en">Seasonal Fruit</div>
+                                <div class="item-name-zh">時令水果</div>
+                            </div>
+                            <div class="add-indicator">✓</div>
+                        </div>
+                        <div class="menu-item" data-number="515" data-en="Norwegian Salmon Spicy Thai Salad" data-zh="挪威鮭魚泰式辣沙拉">
+                            <span class="item-number">515</span>
+                            <div class="item-details">
+                                <div class="item-name-en">Norwegian Salmon Spicy Thai Salad</div>
+                                <div class="item-name-zh">挪威鮭魚泰式辣沙拉</div>
+                            </div>
+                            <div class="add-indicator">✓</div>
+                        </div>
+                        <div class="menu-item" data-number="516" data-en="Australian Striploin Beef Spicy Thai Salad" data-zh="澳洲沙朗牛泰式辣沙拉">
+                            <span class="item-number">516</span>
+                            <div class="item-details">
+                                <div class="item-name-en">Australian Striploin Beef Spicy Thai Salad</div>
+                                <div class="item-name-zh">澳洲沙朗牛泰式辣沙拉</div>
+                            </div>
+                            <div class="add-indicator">✓</div>
+                        </div>
+                        <div class="menu-item" data-number="517" data-en="S-pure Pork Jowl Spicy Thai Salad" data-zh="S-pure 豬頸肉泰式辣沙拉">
+                            <span class="item-number">517</span>
+                            <div class="item-details">
+                                <div class="item-name-en">S-pure Pork Jowl Spicy Thai Salad</div>
+                                <div class="item-name-zh">S-pure 豬頸肉泰式辣沙拉</div>
+                            </div>
+                            <div class="add-indicator">✓</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Somtum -->
+                <div class="category" data-category="somtum">
+                    <div class="category-header">
+                        <h2 class="category-title">🥗 Somtum (601–608)</h2>
+                    </div>
+                    <div class="menu-items">
+                        <div class="menu-item" data-number="601" data-en="Thai Spicy Corn Salad with Salted Egg" data-zh="泰式鹹蛋辣味玉米沙拉">
+                            <span class="item-number">601</span>
+                            <div class="item-details">
+                                <div class="item-name-en">Thai Spicy Corn Salad with Salted Egg</div>
+                                <div class="item-name-zh">泰式鹹蛋辣味玉米沙拉</div>
+                            </div>
+                            <div class="add-indicator">✓</div>
+                        </div>
+                        <div class="menu-item" data-number="602" data-en="Thai Papaya Salad" data-zh="青木瓜沙拉">
+                            <span class="item-number">602</span>
+                            <div class="item-details">
+                                <div class="item-name-en">Thai Papaya Salad</div>
+                                <div class="item-name-zh">青木瓜沙拉</div>
+                            </div>
+                            <div class="add-indicator">✓</div>
+                        </div>
+                        <div class="menu-item" data-number="603" data-en="Thai Papaya Salad with Salted Egg" data-zh="鹹蛋青木瓜沙拉">
+                            <span class="item-number">603</span>
+                            <div class="item-details">
+                                <div class="item-name-en">Thai Papaya Salad with Salted Egg</div>
+                                <div class="item-name-zh">鹹蛋青木瓜沙拉</div>
+                            </div>
+                            <div class="add-indicator">✓</div>
+                        </div>
+                        <div class="menu-item" data-number="604" data-en="Thai Papaya Salad with Fresh River Crab" data-zh="新鮮河蟹青木瓜沙拉">
+                            <span class="item-number">604</span>
+                            <div class="item-details">
+                                <div class="item-name-en">Thai Papaya Salad with Fresh River Crab</div>
+                                <div class="item-name-zh">新鮮河蟹青木瓜沙拉</div>
+                            </div>
+                            <div class="add-indicator">✓</div>
+                        </div>
+                        <div class="menu-item" data-number="605" data-en="Papaya Salad with Fresh River Crab" data-zh="河蟹木瓜沙拉">
+                            <span class="item-number">605</span>
+                            <div class="item-details">
+                                <div class="item-name-en">Papaya Salad with Fresh River Crab</div>
+                                <div class="item-name-zh">河蟹木瓜沙拉</div>
+                            </div>
+                            <div class="add-indicator">✓</div>
+                        </div>
+                        <div class="menu-item" data-number="606" data-en="Papaya Salad with Pickled Fish Sauce" data-zh="醃魚露木瓜沙拉">
+                            <span class="item-number">606</span>
+                            <div class="item-details">
+                                <div class="item-name-en">Papaya Salad with Pickled Fish Sauce</div>
+                                <div class="item-name-zh">醃魚露木瓜沙拉</div>
+                            </div>
+                            <div class="add-indicator">✓</div>
+                        </div>
+                        <div class="menu-item" data-number="607" data-en="Thai Papaya Salad and Fresh River Crab with Pickled Fish Sauce" data-zh="泰式木瓜沙拉配河蟹與魚露">
+                            <span class="item-number">607</span>
+                            <div class="item-details">
+                                <div class="item-name-en">Thai Papaya Salad and Fresh River Crab with Pickled Fish Sauce</div>
+                                <div class="item-name-zh">泰式木瓜沙拉配河蟹與魚露</div>
+                            </div>
+                            <div class="add-indicator">✓</div>
+                        </div>
+                        <div class="menu-item" data-number="608" data-en="Thai Papaya Salad with Rice Stick Noodles" data-zh="涼拌青木瓜粉絲沙拉">
+                            <span class="item-number">608</span>
+                            <div class="item-details">
+                                <div class="item-name-en">Thai Papaya Salad with Rice Stick Noodles</div>
+                                <div class="item-name-zh">涼拌青木瓜粉絲沙拉</div>
+                            </div>
+                            <div class="add-indicator">✓</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sushi -->
+                <div class="category" data-category="sushi">
+                    <div class="category-header">
+                        <h2 class="category-title">🍣 Sushi (701–712)</h2>
+                    </div>
+                    <div class="menu-items">
+                        <div class="menu-item" data-number="701" data-en="Australian Wagyu Sushi" data-zh="澳洲和牛壽司">
+                            <span class="item-number">701</span>
+                            <div class="item-details">
+                                <div class="item-name-en">Australian Wagyu Sushi</div>
+                                <div class="item-name-zh">澳洲和牛壽司</div>
+                            </div>
+                            <div class="add-indicator">✓</div>
+                        </div>
+                        <div class="menu-item" data-number="702" data-en="Salmon Original Sushi" data-zh="鮭魚壽司">
+                            <span class="item-number">702</span>
+                            <div class="item-details">
+                                <div class="item-name-en">Salmon Original Sushi</div>
+                                <div class="item-name-zh">鮭魚壽司</div>
+                            </div>
+                            <div class="add-indicator">✓</div>
+                        </div>
+                        <div class="menu-item" data-number="703" data-en="Salmon Saikyo Sushi" data-zh="西京味噌鮭魚壽司">
+                            <span class="item-number">703</span>
+                            <div class="item-details">
+                                <div class="item-name-en">Salmon Saikyo Sushi</div>
+                                <div class="item-name-zh">西京味噌鮭魚壽司</div>
+                            </div>
+                            <div class="add-indicator">✓</div>
+                        </div>
+                        <div class="menu-item" data-number="704" data-en="Salmon Spicy Sushi" data-zh="辣味鮭魚壽司">
+                            <span class="item-number">704</span>
+                            <div class="item-details">
+                                <div class="item-name-en">Salmon Spicy Sushi</div>
+                                <div class="item-name-zh">辣味鮭魚壽司</div>
+                            </div>
+                            <div class="add-indicator">✓</div>
+                        </div>
+                        <div class="menu-item" data-number="705" data-en="Hamachi Ikura Yuzu Sushi" data-zh="鰤魚鮭魚卵柚子壽司">
+                            <span class="item-number">705</span>
+                            <div class="item-details">
+                                <div class="item-name-en">Hamachi Ikura Yuzu Sushi</div>
+                                <div class="item-name-zh">鰤魚鮭魚卵柚子壽司</div>
+                            </div>
+                            <div class="add-indicator">✓</div>
+                        </div>
+                        <div class="menu-item" data-number="706" data-en="Unagi Sushi" data-zh="鰻魚壽司">
+                            <span class="item-number">706</span>
+                            <div class="item-details">
+                                <div class="item-name-en">Unagi Sushi</div>
+                                <div class="item-name-zh">鰻魚壽司</div>
+                            </div>
+                            <div class="add-indicator">✓</div>
+                        </div>
+                        <div class="menu-item" data-number="707" data-en="Akaebi Aburi Sushi" data-zh="炙燒赤蝦壽司">
+                            <span class="item-number">707</span>
+                            <div class="item-details">
+                                <div class="item-name-en">Akaebi Aburi Sushi</div>
+                                <div class="item-name-zh">炙燒赤蝦壽司</div>
+                            </div>
+                            <div class="add-indicator">✓</div>
+                        </div>
+                        <div class="menu-item" data-number="708" data-en="Salmon Roll" data-zh="鮭魚壽司卷">
+                            <span class="item-number">708</span>
+                            <div class="item-details">
+                                <div class="item-name-en">Salmon Roll</div>
+                                <div class="item-name-zh">鮭魚壽司卷</div>
+                            </div>
+                            <div class="add-indicator">✓</div>
+                        </div>
+                        <div class="menu-item" data-number="709" data-en="Mini Chirashi" data-zh="迷你散壽司">
+                            <span class="item-number">709</span>
+                            <div class="item-details">
+                                <div class="item-name-en">Mini Chirashi</div>
+                                <div class="item-name-zh">迷你散壽司</div>
+                            </div>
+                            <div class="add-indicator">✓</div>
+                        </div>
+                        <div class="menu-item" data-number="710" data-en="Gunkan-maki Hokkaido Scallop with Truffle Cream and Sweet CornSphere" data-zh="軍艦卷 北海道干貝 搭配松露奶油與甜玉米球">
+                            <span class="item-number">710</span>
+                            <div class="item-details">
+                                <div class="item-name-en">Gunkan-maki Hokkaido Scallop with Truffle Cream and Sweet CornSphere</div>
+                                <div class="item-name-zh">軍艦卷 北海道干貝 搭配松露奶油與甜玉米球</div>
+                            </div>
+                            <div class="add-indicator">✓</div>
+                        </div>
+                        <div class="menu-item" data-number="711" data-en="Crispy Soft-shell Crab, Mango and Avocado Salsa with Sushi Rice" data-zh="酥脆軟殼蟹 搭配芒果酪梨莎莎壽司飯">
+                            <span class="item-number">711</span>
+                            <div class="item-details">
+                                <div class="item-name-en">Crispy Soft-shell Crab, Mango and Avocado Salsa with Sushi Rice</div>
+                                <div class="item-name-zh">酥脆軟殼蟹 搭配芒果酪梨莎莎壽司飯</div>
+                            </div>
+                            <div class="add-indicator">✓</div>
+                        </div>
+                        <div class="menu-item" data-number="712" data-en="Higashi Inaniwa Udon with Shrimp Tempura" data-zh="稻庭烏龍麵 搭配炸蝦">
+                            <span class="item-number">712</span>
+                            <div class="item-details">
+                                <div class="item-name-en">Higashi Inaniwa Udon with Shrimp Tempura</div>
+                                <div class="item-name-zh">稻庭烏龍麵 搭配炸蝦</div>
+                            </div>
+                            <div class="add-indicator">✓</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dessert -->
+                <div class="category" data-category="dessert">
+                    <div class="category-header">
+                        <h2 class="category-title">🍰 Dessert (801–806)</h2>
+                    </div>
+                    <div class="menu-items">
+                        <div class="menu-item" data-number="801" data-en="Brioche Toast with Salted Egg Sauce" data-zh="鹹蛋奶黃布里歐法式吐司">
+                            <span class="item-number">801</span>
+                            <div class="item-details">
+                                <div class="item-name-en">Brioche Toast with Salted Egg Sauce</div>
+                                <div class="item-name-zh">鹹蛋奶黃布里歐法式吐司</div>
+                            </div>
+                            <div class="add-indicator">✓</div>
+                        </div>
+                        <div class="menu-item" data-number="802" data-en="Brioche Banana with Almond Mousse" data-zh="杏仁慕斯香蕉布里歐">
+                            <span class="item-number">802</span>
+                            <div class="item-details">
+                                <div class="item-name-en">Brioche Banana with Almond Mousse</div>
+                                <div class="item-name-zh">杏仁慕斯香蕉布里歐</div>
+                            </div>
+                            <div class="add-indicator">✓</div>
+                        </div>
+                        <div class="menu-item" data-number="803" data-en="Chocolate Lava with Raspberry Sauce" data-zh="巧克力熔岩蛋糕 搭配覆盆子醬">
+                            <span class="item-number">803</span>
+                            <div class="item-details">
+                                <div class="item-name-en">Chocolate Lava with Raspberry Sauce</div>
+                                <div class="item-name-zh">巧克力熔岩蛋糕 搭配覆盆子醬</div>
+                            </div>
+                            <div class="add-indicator">✓</div>
+                        </div>
+                        <div class="menu-item" data-number="804" data-en="Waffle Served with Caramel Sauce" data-zh="焦糖鬆餅">
+                            <span class="item-number">804</span>
+                            <div class="item-details">
+                                <div class="item-name-en">Waffle Served with Caramel Sauce</div>
+                                <div class="item-name-zh">焦糖鬆餅</div>
+                            </div>
+                            <div class="add-indicator">✓</div>
+                        </div>
+                        <div class="menu-item" data-number="805" data-en="Apple Pie" data-zh="蘋果派">
+                            <span class="item-number">805</span>
+                            <div class="item-details">
+                                <div class="item-name-en">Apple Pie</div>
+                                <div class="item-name-zh">蘋果派</div>
+                            </div>
+                            <div class="add-indicator">✓</div>
+                        </div>
+                        <div class="menu-item" data-number="806" data-en="Pineapple Gazpacho" data-zh="鳳梨冷湯">
+                            <span class="item-number">806</span>
+                            <div class="item-details">
+                                <div class="item-name-en">Pineapple Gazpacho</div>
+                                <div class="item-name-zh">鳳梨冷湯</div>
+                            </div>
+                            <div class="add-indicator">✓</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Special Menu 2025 -->
+                <div class="category" data-category="special">
+                    <div class="category-header">
+                        <h2 class="category-title">⭐ Special Menu 2025 (901–915)</h2>
+                    </div>
+                    <div class="menu-items">
+                        <div class="menu-item" data-number="901" data-en="Alaskan King Crab Gazpacho with Tomato Dashi" data-zh="阿拉斯加帝王蟹冷湯 搭配番茄高湯">
+                            <span class="item-number">901</span>
+                            <div class="item-details">
+                                <div class="item-name-en">Alaskan King Crab Gazpacho with Tomato Dashi</div>
+                                <div class="item-name-zh">阿拉斯加帝王蟹冷湯 搭配番茄高湯</div>
+                            </div>
+                            <div class="add-indicator">✓</div>
+                        </div>
+                        <div class="menu-item" data-number="902" data-en="Tomato-glazed Alaskan King Crab with Ikura and Carrot-Orange Reduction" data-zh="蕃茄釉阿拉斯加帝王蟹 搭配鮭魚卵與胡蘿蔔橙汁">
+                            <span class="item-number">902</span>
+                            <div class="item-details">
+                                <div class="item-name-en">Tomato-glazed Alaskan King Crab with Ikura and Carrot-Orange Reduction</div>
+                                <div class="item-name-zh">蕃茄釉阿拉斯加帝王蟹 搭配鮭魚卵與胡蘿蔔橙汁</div>
+                            </div>
+                            <div class="add-indicator">✓</div>
+                        </div>
+                        <div class="menu-item" data-number="903" data-en="Alaskan King Crab Orzo Pasta" data-zh="阿拉斯加帝王蟹米型義大利麵">
+                            <span class="item-number">903</span>
+                            <div class="item-details">
+                                <div class="item-name-en">Alaskan King Crab Orzo Pasta</div>
+                                <div class="item-name-zh">阿拉斯加帝王蟹米型義大利麵</div>
+                            </div>
+                            <div class="add-indicator">✓</div>
+                        </div>
+                        <div class="menu-item" data-number="905" data-en="S-pure Egg Tofu with Spanish Ibérico Ham and Onion Broth" data-zh="S-pure 蛋豆腐 搭配西班牙伊比利火腿與洋蔥清湯">
+                            <span class="item-number">905</span>
+                            <div class="item-details">
+                                <div class="item-name-en">S-pure Egg Tofu with Spanish Ibérico Ham and Onion Broth</div>
+                                <div class="item-name-zh">S-pure 蛋豆腐 搭配西班牙伊比利火腿與洋蔥清湯</div>
+                            </div>
+                            <div class="add-indicator">✓</div>
+                        </div>
+                        <div class="menu-item" data-number="906" data-en="Lumina Lamb Shortloin with Pommes Purée and Sauce Vierge" data-zh="盧米娜羊里肌 搭配馬鈴薯泥與清爽醬汁">
+                            <span class="item-number">906</span>
+                            <div class="item-details">
+                                <div class="item-name-en">Lumina Lamb Shortloin with Pommes Purée and Sauce Vierge</div>
+                                <div class="item-name-zh">盧米娜羊里肌 搭配馬鈴薯泥與清爽醬汁</div>
+                            </div>
+                            <div class="add-indicator">✓</div>
+                        </div>
+                        <div class="menu-item" data-number="907" data-en="Unagi Burger with Omelette and Sauerkraut" data-zh="日本鰻魚漢堡 搭配蛋捲與酸菜">
+                            <span class="item-number">907</span>
+                            <div class="item-details">
+                                <div class="item-name-en">Unagi Burger with Omelette and Sauerkraut</div>
+                                <div class="item-name-zh">日本鰻魚漢堡 搭配蛋捲與酸菜</div>
+                            </div>
+                            <div class="add-indicator">✓</div>
+                        </div>
+                        <div class="menu-item" data-number="908" data-en="Abalone Puff Pastry" data-zh="鮑魚酥皮派">
+                            <span class="item-number">908</span>
+                            <div class="item-details">
+                                <div class="item-name-en">Abalone Puff Pastry</div>
+                                <div class="item-name-zh">鮑魚酥皮派</div>
+                            </div>
+                            <div class="add-indicator">✓</div>
+                        </div>
+                        <div class="menu-item" data-number="909" data-en="Abalone Orzo Pasta with Pecorino Cheese" data-zh="鮑魚米型義大利麵 搭配羊奶起司">
+                            <span class="item-number">909</span>
+                            <div class="item-details">
+                                <div class="item-name-en">Abalone Orzo Pasta with Pecorino Cheese</div>
+                                <div class="item-name-zh">鮑魚米型義大利麵 搭配羊奶起司</div>
+                            </div>
+                            <div class="add-indicator">✓</div>
+                        </div>
+                        <div class="menu-item" data-number="910" data-en="Acorn Fed Ibérico Chorizo - COVAP" data-zh="橡果飼養伊比利臘腸">
+                            <span class="item-number">910</span>
+                            <div class="item-details">
+                                <div class="item-name-en">Acorn Fed Ibérico Chorizo - COVAP</div>
+                                <div class="item-name-zh">橡果飼養伊比利臘腸</div>
+                            </div>
+                            <div class="add-indicator">✓</div>
+                        </div>
+                        <div class="menu-item" data-number="911" data-en="Cha Tra Mue Semifredo" data-zh="泰式手標茶半冷凍慕斯">
+                            <span class="item-number">911</span>
+                            <div class="item-details">
+                                <div class="item-name-en">Cha Tra Mue Semifredo</div>
+                                <div class="item-name-zh">泰式手標茶半冷凍慕斯</div>
+                            </div>
+                            <div class="add-indicator">✓</div>
+                        </div>
+                        <div class="menu-item" data-number="915" data-en="Spanish Ibérico Ham COVAP with Juicy Melon (Only Sat-Sun & Holidays)" data-zh="西班牙伊比利火腿佐哈密瓜（僅週六日及假日供應）">
+                            <span class="item-number">915</span>
+                            <div class="item-details">
+                                <div class="item-name-en">Spanish Ibérico Ham COVAP with Juicy Melon (Only Sat-Sun & Holidays)</div>
+                                <div class="item-name-zh">西班牙伊比利火腿佐哈密瓜（僅週六日及假日供應）</div>
+                            </div>
+                            <div class="add-indicator">✓</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="no-results" id="noResults" style="display: none;">
+                <p>找不到符合搜尋條件的菜單項目</p>
+            </div>
+
+            <div class="footer">
+                <p>&copy; 2025 <a href="https://github.com/ungetLai" target="_blank">Lai</a> </p>
+            </div>
+        </div>
+
+        <!-- 訂單確認頁面 -->
+        <div id="orderPage" class="page">
+            <div class="header">
+                <div class="header-content">
+                    <h1>📋 訂單確認</h1>
+                    <p class="subtitle">Cooper Buffet - 點餐確認</p>
+                </div>
+            </div>
+            
+            <div class="order-summary">
+                <div class="table-number">
+                    桌號 Table No: <span id="displayTableNumber"></span>
+                </div>
+                
+                <div class="ordered-items">
+                    <h3>📝 點餐項目：</h3>
+                    <div id="finalOrderList"></div>
+                </div>
+                
+                <p style="color: #666; margin-top: 20px;">
+                    請將此畫面出示給服務人員<br>
+                    Please show this screen to the staff
+                </p>
+                
+                <button class="back-btn" onclick="goBackToMenu()">
+                    返回菜單 Back to Menu
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 購物車按鈕 -->
+    <div class="cart-container" id="cartButton" onclick="openCart()">
+        🛒 購物車
+        <span class="cart-count" id="cartCount">0</span>
+    </div>
+
+    <!-- 購物車彈窗 -->
+    <div id="cartModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeCart()">&times;</span>
+            <h2>🛒 我的點餐</h2>
+            <div id="cartItems">
+                <p>購物車是空的</p>
+            </div>
+            <div id="orderSection" style="display: none;">
+                <input type="text" id="tableNumber" class="table-input" placeholder="請輸入桌號 Table Number" maxlength="10">
+                <button class="order-btn" onclick="submitOrder()">送出訂單 Submit Order</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 全域變數
+        let cart = [];
+        let currentOrder = null;
+        
+        // 搜尋功能
+        const searchInput = document.getElementById('searchInput');
+        const menuContent = document.getElementById('menuContent');
+        const noResults = document.getElementById('noResults');
+        const categories = document.querySelectorAll('.category');
+        const menuItems = document.querySelectorAll('.menu-item');
+
+        function highlightText(text, searchTerm) {
+            if (!searchTerm) return text;
+            const regex = new RegExp(`(${searchTerm})`, 'gi');
+            return text.replace(regex, '<span class="highlight">$1</span>');
+        }
+
+        function removeHighlights() {
+            menuItems.forEach(item => {
+                const enName = item.querySelector('.item-name-en');
+                const zhName = item.querySelector('.item-name-zh');
+                enName.innerHTML = item.dataset.en;
+                zhName.innerHTML = item.dataset.zh;
+            });
+        }
+
+        function performSearch() {
+            const searchTerm = searchInput.value.toLowerCase().trim();
+            
+            if (!searchTerm) {
+                categories.forEach(category => category.style.display = 'block');
+                menuItems.forEach(item => item.style.display = 'flex');
+                noResults.style.display = 'none';
+                removeHighlights();
+                return;
+            }
+
+            let hasResults = false;
+            
+            categories.forEach(category => {
+                let categoryHasResults = false;
+                const items = category.querySelectorAll('.menu-item');
+                
+                items.forEach(item => {
+                    const number = item.dataset.number;
+                    const enName = item.dataset.en.toLowerCase();
+                    const zhName = item.dataset.zh.toLowerCase();
+                    
+                    if (number.includes(searchTerm) || 
+                        enName.includes(searchTerm) || 
+                        zhName.includes(searchTerm)) {
+                        item.style.display = 'flex';
+                        categoryHasResults = true;
+                        hasResults = true;
+                        
+                        // 高亮顯示搜索結果
+                        const enNameEl = item.querySelector('.item-name-en');
+                        const zhNameEl = item.querySelector('.item-name-zh');
+                        enNameEl.innerHTML = highlightText(item.dataset.en, searchTerm);
+                        zhNameEl.innerHTML = highlightText(item.dataset.zh, searchTerm);
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+                
+                category.style.display = categoryHasResults ? 'block' : 'none';
+            });
+            
+            if (hasResults) {
+                menuContent.style.display = 'block';
+                noResults.style.display = 'none';
+            } else {
+                menuContent.style.display = 'none';
+                noResults.style.display = 'block';
+            }
+        }
+
+        searchInput.addEventListener('input', performSearch);
+        
+        searchInput.addEventListener('input', function() {
+            if (!this.value.trim()) {
+                removeHighlights();
+            }
+        });
+
+        // 購物車功能
+        function updateCartCount() {
+            const totalQuantity = cart.reduce((total, item) => total + item.quantity, 0);
+            document.getElementById('cartCount').textContent = totalQuantity;
+            const cartButton = document.getElementById('cartButton');
+            cartButton.style.display = 'block'; // 總是顯示購物車按鈕
+        }
+
+        function updateCartDisplay() {
+            const cartItems = document.getElementById('cartItems');
+            const orderSection = document.getElementById('orderSection');
+            
+            if (cart.length === 0) {
+                cartItems.innerHTML = '<p>購物車是空的</p>';
+                orderSection.style.display = 'none';
+            } else {
+                let cartHTML = '';
+                cart.forEach((item, index) => {
+                    cartHTML += `
+                        <div class="cart-item">
+                            <div class="cart-item-info">
+                                <strong>${item.number}</strong><br>
+                                <small>${item.en}</small><br>
+                                <small>${item.zh}</small>
+                            </div>
+                            <div class="quantity-controls">
+                                <button class="quantity-btn" onclick="decreaseQuantity(${index})">-</button>
+                                <span class="quantity-display">${item.quantity}</span>
+                                <button class="quantity-btn" onclick="increaseQuantity(${index})">+</button>
+                            </div>
+                            <button class="remove-item" onclick="removeFromCart(${index})">移除</button>
+                        </div>
+                    `;
+                });
+                cartItems.innerHTML = cartHTML;
+                orderSection.style.display = 'block';
+            }
+        }
+
+        function addToCart(number, en, zh) {
+            // 檢查是否已存在
+            const existingItem = cart.find(item => item.number === number);
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({ number, en, zh, quantity: 1 });
+            }
+            updateCartCount();
+            updateCartDisplay();
+        }
+
+        function increaseQuantity(index) {
+            if (cart[index]) {
+                cart[index].quantity += 1;
+                updateCartCount();
+                updateCartDisplay();
+            }
+        }
+
+        function decreaseQuantity(index) {
+            if (cart[index] && cart[index].quantity > 1) {
+                cart[index].quantity -= 1;
+                updateCartCount();
+                updateCartDisplay();
+            } else if (cart[index]) {
+                // 如果數量為1，則移除整個項目
+                removeFromCart(index);
+            }
+        }
+
+        function removeFromCart(index) {
+            const itemNumber = cart[index]?.number;
+            cart.splice(index, 1);
+            updateCartCount();
+            updateCartDisplay();
+            
+            // 移除視覺標示
+            const menuItem = document.querySelector(`[data-number="${itemNumber}"]`);
+            if (menuItem) {
+                menuItem.classList.remove('in-cart');
+            }
+        }
+
+        function openCart() {
+            document.getElementById('cartModal').style.display = 'block';
+            updateCartDisplay();
+        }
+
+        function closeCart() {
+            document.getElementById('cartModal').style.display = 'none';
+        }
+
+        function submitOrder() {
+            const tableNumber = document.getElementById('tableNumber').value.trim();
+            
+            if (!tableNumber) {
+                alert('請輸入桌號！');
+                return;
+            }
+            
+            if (cart.length === 0) {
+                alert('請先選擇菜單項目！');
+                return;
+            }
+            
+            // 生成訂單號碼
+            const orderNumber = 'CB' + Date.now().toString().slice(-6);
+            
+            // 儲存訂單資訊
+            currentOrder = {
+                orderNumber: orderNumber,
+                tableNumber: tableNumber,
+                items: [...cart],
+                timestamp: new Date().toLocaleString('zh-TW')
+            };
+            
+            // 顯示訂單確認頁面
+            showOrderConfirmation();
+            closeCart();
+        }
+
+        function showOrderConfirmation() {
+            // 切換到訂單頁面
+            document.getElementById('menuPage').classList.remove('active');
+            document.getElementById('orderPage').classList.add('active');
+            
+            // 填入訂單資訊
+            document.getElementById('displayTableNumber').textContent = currentOrder.tableNumber;
+            
+            // 顯示點餐項目
+            const orderListEl = document.getElementById('finalOrderList');
+            let orderHTML = '';
+            currentOrder.items.forEach(item => {
+                const quantityDisplay = item.quantity > 1 ? ` <span class="quantity-badge">X ${item.quantity}</span>` : '';
+                orderHTML += `
+                    <div class="ordered-item">
+                        <span class="ordered-item-number">${item.number}${quantityDisplay}</span>
+                        <div class="ordered-item-name">
+                            <strong>${item.en}</strong>
+                            <div style="color: #666; font-size: 0.9em;">(${item.zh})</div>
+                        </div>
+                    </div>
+                `;
+            });
+            orderListEl.innerHTML = orderHTML;
+        }
+
+        function goBackToMenu() {
+            document.getElementById('orderPage').classList.remove('active');
+            document.getElementById('menuPage').classList.add('active');
+            
+            // 清空購物車和勾選狀態
+            cart = [];
+            updateCartCount();
+            updateCartDisplay();
+            
+            // 移除所有視覺標示
+            document.querySelectorAll('.menu-item').forEach(item => {
+                item.classList.remove('in-cart');
+            });
+            
+            // 清空桌號輸入
+            document.getElementById('tableNumber').value = '';
+        }
+
+        // 監聽菜單項目點擊
+        document.addEventListener('click', function(e) {
+            // 找到被點擊的菜單項目
+            let menuItem = e.target;
+            while (menuItem && !menuItem.classList.contains('menu-item')) {
+                menuItem = menuItem.parentElement;
+            }
+            
+            if (menuItem && menuItem.classList.contains('menu-item')) {
+                const number = menuItem.dataset.number;
+                const en = menuItem.dataset.en;
+                const zh = menuItem.dataset.zh;
+                
+                // 檢查是否已在購物車中
+                const existingIndex = cart.findIndex(item => item.number === number);
+                
+                // 直接加入購物車（如果已存在則增加數量）
+                addToCart(number, en, zh);
+                menuItem.classList.add('in-cart');
+                
+                // 添加短暫的動畫效果
+                menuItem.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    menuItem.style.transform = '';
+                }, 150);
+            }
+        });
+
+        // 點擊模態框外部關閉
+        window.onclick = function(event) {
+            const modal = document.getElementById('cartModal');
+            if (event.target === modal) {
+                closeCart();
+            }
+        }
+
+        // 初始化
+        updateCartCount();
+    </script>
+</body>
+</html>
