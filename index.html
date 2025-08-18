@@ -596,6 +596,38 @@
             .add-indicator {
                 top: 20px;
             }
+
+            /* 訂單確認頁面手機版樣式 */
+            .ordered-item {
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 10px 0;
+            }
+
+            .ordered-item-number {
+                font-size: 1.5em;
+                margin-bottom: 5px;
+                margin-right: 0;
+            }
+
+            .ordered-item-name {
+                width: 100%;
+            }
+
+            .ordered-item-name strong {
+                font-size: 0.9em;
+            }
+
+            .ordered-item-name div {
+                font-size: 0.75em !important;
+            }
+        }
+
+        /* 手機直式畫面特殊處理 */
+        @media (max-width: 480px) and (orientation: portrait) {
+            .ordered-item-name div {
+                display: none !important;
+            }
         }
 
         .highlight {
@@ -1634,6 +1666,29 @@
             updateCartDisplay();
         }
 
+        function toggleCartItem(number, en, zh) {
+            // 檢查是否已在購物車中
+            const existingIndex = cart.findIndex(item => item.number === number);
+            const menuItem = document.querySelector(`[data-number="${number}"]`);
+            
+            if (existingIndex !== -1) {
+                // 已存在，移除整個項目
+                cart.splice(existingIndex, 1);
+                if (menuItem) {
+                    menuItem.classList.remove('in-cart');
+                }
+            } else {
+                // 不存在，加入購物車
+                cart.push({ number, en, zh, quantity: 1 });
+                if (menuItem) {
+                    menuItem.classList.add('in-cart');
+                }
+            }
+            
+            updateCartCount();
+            updateCartDisplay();
+        }
+
         function increaseQuantity(index) {
             if (cart[index]) {
                 cart[index].quantity += 1;
@@ -1718,6 +1773,11 @@
             document.getElementById('menuPage').classList.remove('active');
             document.getElementById('orderPage').classList.add('active');
             
+            // 隱藏按鈕讓服務人員專注於訂單資訊
+            document.getElementById('cartButton').style.display = 'none';
+            document.getElementById('historyButton').style.display = 'none';
+            document.querySelector('.menu-view-container').style.display = 'none';
+            
             // 填入訂單資訊
             document.getElementById('displayTableNumber').textContent = currentOrder.tableNumber;
             
@@ -1742,6 +1802,11 @@
         function goBackToMenu() {
             document.getElementById('orderPage').classList.remove('active');
             document.getElementById('menuPage').classList.add('active');
+            
+            // 重新顯示按鈕
+            document.getElementById('cartButton').style.display = 'block';
+            document.getElementById('historyButton').style.display = 'none'; // 保持原來的邏輯
+            document.querySelector('.menu-view-container').style.display = 'block';
             
             // 將當前訂單加入歷史記錄
             if (currentOrder) {
@@ -1899,12 +1964,8 @@
                 const en = menuItem.dataset.en;
                 const zh = menuItem.dataset.zh;
                 
-                // 檢查是否已在購物車中
-                const existingIndex = cart.findIndex(item => item.number === number);
-                
-                // 直接加入購物車（如果已存在則增加數量）
-                addToCart(number, en, zh);
-                menuItem.classList.add('in-cart');
+                // 切換購物車狀態（點一次加入，再點一次移除）
+                toggleCartItem(number, en, zh);
                 
                 // 添加短暫的動畫效果
                 menuItem.style.transform = 'scale(0.95)';
